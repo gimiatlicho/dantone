@@ -39,7 +39,8 @@ canvas:focus-visible { outline: 2px solid #76968d; outline-offset: -3px; }
 #poster { object-fit: contain; transform: translateY(-2%); }
 
 /* Static images and direct links work even before the viewer module runs. */
-body:not(.interactive) :is(canvas, .tools, .line, #spin),
+body:not(.interactive) :is(canvas, #home, #zoom, .line, #spin),
+body:not(.interactive, .loading, .still) .tools, nav button[hidden],
 .interactive #poster, .embedded header, #loading, .loading #note { display: none; }
 .loading #loading {
   display: flex;
@@ -212,7 +213,7 @@ nav button[aria-pressed=true], #spin[aria-pressed=true] { color: white; backgrou
 }
 @media (max-width: 459px) {
   :root { --pad: 10px; --button: 37px; --gap: 5px; }
-  .tools { margin-right: calc(var(--button) + var(--gap)); }
+  .interactive .tools { margin-right: calc(var(--button) + var(--gap)); }
   .line { display: none; }
   #spin {
     position: fixed;
@@ -222,7 +223,7 @@ nav button[aria-pressed=true], #spin[aria-pressed=true] { color: white; backgrou
     border: 1px solid var(--edge);
   }
   .brand { display: none; }
-  .embedded #zoom {
+  .embedded.interactive #zoom {
     position: static;
     transform: none;
     flex-direction: row;
@@ -232,6 +233,9 @@ nav button[aria-pressed=true], #spin[aria-pressed=true] { color: white; backgrou
   .embedded #zoom hr { width: 1px; height: 17px; }
   #poster { transform: translateY(-5%) scale(1.05); }
   #poster[data-shot="1"] { transform: translateY(-5%) scale(1.37); }
+}
+@media (max-width: 720px) {
+  .house-only nav { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 379px) {
   :root { --pad: 8px; --button: 35px; --gap: 4px; }

@@ -4,7 +4,8 @@ const stage = $('#stage');
 const poster = $('#poster');
 const heightMark = $('#height');
 const embedded = window.self !== window.top;
-const requested = new URLSearchParams(location.search).get('lang');
+const params = new URLSearchParams(location.search);
+const requested = params.get('lang');
 const lang = ['en', 'it'].includes(requested) ? requested : 'de';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
@@ -48,7 +49,6 @@ const copy = {
 if (lang !== 'de') {
   document.documentElement.lang = lang;
   document.title = 'Kapellenhaus · ' + copy.house + ' in 3D';
-  $('.popout').href = './?lang=' + lang;
   $('h1').textContent = copy.house;
   $('.sub').textContent = 'Bad Ramwald · ' + copy.region;
   $('#site span').textContent = copy.terrain;
@@ -99,11 +99,11 @@ function label(index) {
   if (index < 0) return;
   const name = buttons[index].textContent;
   poster.alt = $('h1').textContent + ' · ' + name;
-  $('#status').textContent = index === 1 ? heightMark.getAttribute('aria-label') : name;
+  $('#status').textContent = terrain && index === 1 ? heightMark.getAttribute('aria-label') : name;
 }
 
 function viewPose(index) {
-  const portrait = index === 0 && width < height * .72;
+  const portrait = terrain && index === 0 && width < height * .72;
   const [a, b, dx = 0, dy = 0, dz = 0, d = 35, fw = 26, fh = 16] = views[index];
   return {
     a: portrait ? -28 : a, b, z: portrait ? 1.285 : 1, x: 0, y: 0,
@@ -112,15 +112,15 @@ function viewPose(index) {
 }
 
 function select(index) {
+  if (buttons[index].hidden) return;
   cancel();
   label(index);
   if (!ready) {
     poster.dataset.shot = index;
-    poster.src = links[index].href;
+    poster.src = terrain ? links[index].href : links[index].dataset.house;
     posterDrop();
     return;
   }
-  if (!terrain && index !== 9) manageSite(true);
   const target = viewPose(index);
   const delta = ((target.a - pose.a) % 360 + 540) % 360 - 180;
   target.a = pose.a + delta;
@@ -164,8 +164,17 @@ function makeContact() {
 }
 
 function manageSite(show) {
-  terrain = site.visible = show;
+  terrain = show;
   $('#site').setAttribute('aria-pressed', show);
+  document.body.classList.toggle('house-only', !show);
+  // The table, shed, entrance and cellar approach belong to the site mesh.
+  buttons.forEach((button, i) => { button.hidden = !show && !links[i].dataset.house; });
+  const query = new URLSearchParams();
+  if (lang !== 'de') query.set('lang', lang);
+  if (!show) query.set('terrain', 'off');
+  $('.popout').href = query.toString() ? './?' + query : './';
+  if (!ready) return;
+  site.visible = show;
   shadow.visible = contact.visible = !show;
   renderer.shadowMap.needsUpdate = true;
   schedule();
@@ -287,8 +296,8 @@ async function start() {
   $('#note').textContent = copy.controls;
   document.body.classList.remove('loading');
   document.body.classList.add('interactive');
-  manageSite(true);
   ready = true;
+  manageSite(terrain);
   resize();
   pose = viewPose(current);
   draw();
@@ -375,7 +384,7 @@ function showDrop() {
 }
 
 function posterDrop() {
-  if (ready || current !== 1) return;
+  if (ready || !terrain || current !== 1) return;
   const box = poster.getBoundingClientRect();
   const scale = Math.min(box.width / 1280, box.height / 850);
   const x = box.left + (box.width - 1280 * scale) / 2;
@@ -509,16 +518,19 @@ canvas.addEventListener('wheel', event => {
 
 $('#home').onclick = () => select(0);
 $('#site').onclick = () => {
-  if (!ready) return;
   cancel();
   manageSite(!terrain);
-  if (!terrain) {
-    pose.k = 0;
-    pose.b = Math.max(2, pose.b);
-    label(-1);
-  } else select(0);
-  pose.z = 1;
-  pose.x = pose.y = 0;
+  try { sessionStorage.setItem('kapellenhaus-terrain', terrain ? 'on' : 'off'); } catch {}
+  if (current >= 0) {
+    const index = buttons[current].hidden ? 0 : current;
+    if (!ready) return select(index);
+    label(index);
+    pose = viewPose(index);
+  } else {
+    // Keep the user's orbit, but recenter if the previous target was on the site.
+    pose = { ...viewPose(0), a: pose.a, b: Math.max(2, pose.b) };
+  }
+  resize();
 };
 $('#plus').onclick = () => zoom(1.25, 0, 0, true);
 $('#minus').onclick = () => zoom(.8, 0, 0, true);
@@ -563,6 +575,11 @@ function fallback(error) {
 addEventListener('resize', resize);
 canvas.addEventListener('webglcontextlost', fallback);
 document.body.classList.add('loading');
-label(0);
+let initialTerrain = params.get('terrain');
+if (!initialTerrain) {
+  try { initialTerrain = sessionStorage.getItem('kapellenhaus-terrain'); } catch {}
+}
+manageSite(initialTerrain !== 'off');
+select(0);
 const timeout = setTimeout(() => fallback(new Error('Model load timed out')), 45000);
 start().catch(fallback);
