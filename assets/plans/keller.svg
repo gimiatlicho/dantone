@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -40 800 1554" stroke-linejoin="round" stroke-linecap="round">
+  <title>Kapellenhaus · Keller / Basement / Cantina</title>
+
+  <defs>
+    <pattern id="tile" width="54" height="54" patternUnits="userSpaceOnUse">
+      <rect width="54" height="54" fill="#dadbd4"/>
+      <path d="M0 54V0h54" stroke="#b1b8ae" stroke-width="2.5" fill="none"/>
+    </pattern>
+    <linearGradient id="depth" x2="0" y2="1">
+      <stop stop-color="#635b47" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#635b47" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="below-terrace">
+    <path d="M0 292V0H523V300" fill="none" stroke="#9d9f91" stroke-width="3" stroke-dasharray="11 10"/>
+    <path d="M-100 178H322V306H202V314H-100Z" fill="#c6d1bc" stroke="none" stroke-width="3"/>
+    <path d="M-95 181H320V309M-95 304H200" fill="none" stroke="#293b35" stroke-width="9"/>
+    <path d="M-60 241H260M228 222L260 241L228 260" fill="none" stroke="#293b35" stroke-width="8"/>
+  </g>
+  <g id="cellar">
+    <rect x="0" y="299" width="523" height="1175" fill="#293b35"/>
+    <rect x="61" y="342" width="401" height="1089" fill="url(#tile)"/>
+    <rect x="61" y="342" width="401" height="40" fill="url(#depth)"/>
+    <rect x="61" y="1030" width="401" height="36" fill="url(#depth)"/>
+    <rect x="61" y="1013" width="401" height="18" fill="#293b35"/>
+    <rect x="209" y="296" width="105" height="47" fill="url(#tile)"/>
+    <g transform="translate(314 342) rotate(0)" transform-origin="0 0">
+      <g transform="scale(-1 1)">
+        <path d="M105 0A105 105 0 0 1 0 105" fill="none" stroke="#776d5f" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="-2" y="0" width="4" height="105" fill="#fffcf5" stroke="#293b35" stroke-width="2"/>
+      </g>
+    </g>
+    <rect x="214" y="1010" width="95" height="24" fill="url(#tile)"/>
+    <g transform="translate(309 1031) rotate(0)" transform-origin="0 0">
+      <g transform="scale(-1 1)">
+        <path d="M95 0A95 95 0 0 1 0 95" fill="none" stroke="#776d5f" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="-2" y="0" width="4" height="95" fill="#fffcf5" stroke="#293b35" stroke-width="2"/>
+      </g>
+    </g>
+    <text x="261" y="1267" fill="#43534a" font-family="Helvetica,Arial,sans-serif" font-size="46" text-anchor="middle">4 × 4 m</text>
+  </g>
+</svg>

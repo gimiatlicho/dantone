@@ -1,7 +1,6 @@
 /* Kapellenhaus — static site
    Desktop layout stays faithful to the original design; responsive below 1180px.
-   Written conservatively for older browsers: no clamp()/aspect-ratio()/flex-gap;
-   grid degrades to stacked blocks, sticky header degrades to static. */
+   Plan illustrations and the 3D gallery also have static links without JS. */
 
 /* ---------- fonts (self-hosted) ---------- */
 @font-face {
@@ -65,10 +64,9 @@ a:focus, button:focus, [tabindex]:focus {
 
 .mono { font-family: 'Space Mono', 'Courier New', monospace; }
 
-/* language toggle: DE is the default; html.lang-en flips the spans */
-.l-en { display: none; }
-html.lang-en .l-de { display: none; }
-html.lang-en .l-en { display: inline; }
+/* German remains readable without JavaScript. */
+.l-en, .l-it, html[lang="en"] .l-de, html[lang="it"] .l-de { display: none; }
+html[lang="en"] .l-en, html[lang="it"] .l-it { display: inline; }
 
 /* cover images (replace the original background-image divs so they can lazy-load) */
 .ph { overflow: hidden; background: #DAD6CC; }
@@ -81,7 +79,7 @@ html.lang-en .l-en { display: inline; }
 }
 
 /* anchor targets sit below the sticky header */
-#haus, #grundrisse, #architektur, #leben, #kontakt { scroll-margin-top: 72px; }
+#haus, #grundrisse, #architektur, #leben, #kontakt { scroll-margin-top: 78px; }
 
 /* skip link */
 .skip {
@@ -112,14 +110,17 @@ html.lang-en .l-en { display: inline; }
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(35, 35, 31, 0.1);
 }
-.brand { display: flex; align-items: baseline; margin: 6px 36px 6px 0; }
-.brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.brand { display: flex; align-items: center; color: #2d463b; margin-right: 30px; }
+.brand img { margin-right: 10px; }
+.brand-name { display: block; font: 500 24px/1.05 Georgia, serif; letter-spacing: -.03em; }
 .brand-sub {
-  margin-left: 12px;
-  font-size: 11px;
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.55;
+  opacity: 0.75;
   white-space: nowrap;
 }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; font-size: 13px; }
@@ -141,14 +142,25 @@ html.lang-en .l-en { display: inline; }
   color: inherit;
   font: inherit;
   cursor: pointer;
-  opacity: 0.35;
+  opacity: 0.62;
 }
-.lang-btn[aria-pressed="true"] { opacity: 1; }
+.lang-btn[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .lang-sep { opacity: 0.3; }
 
+@media (max-width: 1050px) {
+  .site-nav a { margin-right: 17px; }
+  .brand { margin-right: 16px; }
+  .lang-switch { margin-left: 12px; }
+}
+@media (max-width: 366px) {
+  .lang-btn { padding: 10px 6px; }
+}
 @media (max-width: 880px) {
   .site-head { padding: 10px 20px; }
-  .brand { margin-right: 16px; }
+  .brand { margin-right: 10px; }
+  .brand img { width: 26px; height: 37px; }
+  .brand-name { font-size: 21px; }
+  .brand-sub { font-size: 8px; }
   /* nav becomes a single scrollable row below brand + language switch */
   .site-nav {
     -webkit-box-ordinal-group: 4;
@@ -163,7 +175,7 @@ html.lang-en .l-en { display: inline; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { margin-right: 24px; }
   .lang-switch { margin-left: auto; }
-  #haus, #grundrisse, #architektur, #leben, #kontakt { scroll-margin-top: 96px; }
+  #haus, #grundrisse, #architektur, #leben, #kontakt { scroll-margin-top: 102px; }
 }
 
 /* ---------- intro ---------- */
@@ -380,74 +392,229 @@ h2.sec-title {
   h2.sec-title { font-size: 8.4vw; }
 }
 
-/* ---------- floor plans ---------- */
-#grundrisse { background: #E4E7DC; padding: 88px 48px 96px; }
-.plan-layout {
-  display: grid;
-  grid-template-columns: minmax(280px, 380px) minmax(320px, 1fr);
-  grid-gap: 32px;
-  gap: 32px;
-  align-items: stretch;
+/* ---------- floor plans and exterior viewer ---------- */
+#grundrisse {
+  background: #e4e7dc;
+  padding: 64px 48px;
+  color: #273c33;
+}
+#grundrisse .sec-head { margin-bottom: 32px; }
+.model-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  margin: 0 0 3px 20px;
+  padding: 9px 0;
+  white-space: nowrap;
+  border-bottom: 1px solid currentColor;
+}
+.model-link svg, .explorer svg { width: 18px; height: 18px; flex-shrink: 0; }
+.model-link svg { margin-left: 12px; }
+.explorer {
+  background: #fcfbf7;
+  scroll-margin-top: 85px;
 }
 .plan-tabs {
   display: flex;
-  flex-direction: column;
-  border-bottom: 1px solid rgba(35, 35, 31, 0.18);
+  align-items: stretch;
+  border-bottom: 1px solid #dfe1d7;
 }
 .plan-tab {
-  display: flex;
-  align-items: baseline;
-  width: 100%;
-  text-align: left;
-  padding: 18px 16px;
   background: transparent;
-  border: 0;
-  border-top: 1px solid rgba(35, 35, 31, 0.18);
-  color: inherit;
+  flex: 1 1 auto;
+  padding: 18px 8px;
   font: inherit;
+  font-size: 14px;
+  color: inherit;
+  border: none;
   cursor: pointer;
-}
-.plan-tab:hover { background: rgba(35, 35, 31, 0.04); }
-.plan-tab[aria-selected="true"] { background: rgba(35, 35, 31, 0.06); }
-.plan-tab .num {
-  font-family: 'Space Mono', 'Courier New', monospace;
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  opacity: 0.55;
-  margin-right: 16px;
-}
-.plan-tab .t-name { display: block; font-size: 19px; letter-spacing: -0.01em; }
-.plan-tab .t-desc { display: block; font-size: 13px; line-height: 1.5; opacity: 0.7; margin-top: 6px; }
-.plan-stage { background: #FFFFFF; height: 620px; }
-.plan-pane {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  padding: 28px;
-  box-sizing: border-box;
 }
-/* width/height:auto so the HTML width/height attributes don't defeat
-   proportional scaling — max-* alone would clamp each axis independently */
-.plan-pane img { width: auto; height: auto; max-width: 100%; max-height: 100%; display: block; }
-.plan-empty {
-  font-family: 'Space Mono', 'Courier New', monospace;
-  font-size: 11px;
-  line-height: 1.6;
-  letter-spacing: 0.1em;
-  color: rgba(35, 35, 31, 0.55);
+.plan-tab .narrow { display: none; }
+.plan-tab svg, .preview-model .preview-label svg { margin-right: 8px; }
+.plan-tab:hover, .preview:hover { background-color: #efefe7; }
+.plan-tab[aria-selected="true"] { background: #2d463b; color: #fffefa; }
+.explorer :focus:not(:focus-visible) { outline: none; }
+.explorer :focus-visible { outline: 2px solid #b48954; outline-offset: -3px; }
+.overview {
+  display: grid;
+  grid-template-columns: 2.45fr repeat(5, 1fr);
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 0 26px;
+  align-items: center;
+  min-width: 0;
+  border-left: 1px solid #e8e8df;
   text-align: center;
 }
-@media (max-width: 880px) {
-  #grundrisse { padding: 56px 20px 64px; }
-  .plan-layout { display: block; }
-  .plan-tabs { margin-bottom: 20px; }
-  .plan-stage { height: 520px; }
-  .plan-pane { padding: 16px; }
+.preview:hover { color: #25392e; }
+.preview-art {
+  width: 100%;
+  height: 31vw;
+  min-height: 270px;
+  max-height: 510px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  align-items: flex-start;
 }
-@media (max-width: 480px) {
-  .plan-stage { height: 120vw; }
+.preview-art img { width: 92%; max-width: 198px; height: auto; display: block; }
+.preview-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -.025em;
+  font-size: 16px;
+  min-height: 26px;
+}
+.preview-label svg { width: 16px; height: 16px; margin-left: 4px; }
+.preview-sub { color: #60695f; display: block; font-size: 12px; line-height: 1.4; margin-top: 4px; }
+.preview-model {
+  border: 0;
+  background: radial-gradient(ellipse at 42% 34%, #f9f8f2, #e8e6db);
+}
+.preview-model .preview-art { align-items: center; }
+.preview-model .preview-art img { max-width: none; width: 129%; flex-shrink: 0; }
+.preview-model .preview-label { font-size: 20px; }
+.preview-model .preview-label svg { margin-left: 0; width: 21px; height: 21px; }
+@media (prefers-reduced-motion: no-preference) {
+  .preview-art img { transition: transform .35s ease; }
+  .preview:hover img { transform: translateY(3px) scale(1.025); }
+  .preview, .plan-tab { transition: color .18s, background-color .18s; }
+}
+.plan-pane { position: relative; padding: 20px 0 48px; }
+.drawing {
+  position: relative;
+  width: 334px;
+  width: min(36vw, 37vh, 406px);
+  margin: auto;
+}
+#pane-eg .drawing { width: 254px; width: min(36vw, 28vh, 315px); }
+.drawing-link { display: block; cursor: zoom-in; }
+.drawing img { display: block; width: 100%; height: auto; }
+.enlarge {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+}
+.enlarge svg { width: 14px; height: 14px; margin-left: 7px; }
+.pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.pin-l { right: calc(100% - var(--end)); padding-right: calc(var(--end) + 7vw); }
+.pin-r { left: calc(100% - var(--end)); padding-left: calc(var(--end) + 7vw); }
+.pin::before {
+  content: "";
+  position: absolute;
+  width: calc(100% - 1em);
+  height: 1px;
+  background: #747368;
+  z-index: -1;
+}
+.pin-l::before { right: 0; }
+.pin-r::before { left: 0; }
+.pin .l { background: #fcfbf7; padding: 4px 9px; }
+.pin::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  background: #334e40;
+  border: 1px solid #fcfbf7;
+  border-radius: 50%;
+}
+.pin-r::after { left: -4px; }
+.pin-l::after { right: -4px; }
+#pane-modell iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  height: 74vh;
+  min-height: 510px;
+  max-height: 850px;
+}
+.plan-note { margin: 14px 0 0; font-size: 12px; color: #535e55; line-height: 1.5; }
+@media (max-width: 1240px) {
+  .preview-label { font-size: 14px; }
+  .preview-label svg { display: none; }
+  .preview-model .preview-label svg { display: block; }
+}
+@media (max-width: 1040px) {
+  .overview { grid-template-columns: repeat(5, 1fr); }
+  .preview-model { grid-column: 1 / -1; display: grid; grid-template-columns: 48% 52%; padding: 0; }
+  .preview-model .preview-art { grid-row: 1 / 3; min-height: 0; height: 215px; justify-content: flex-end; }
+  .preview-model .preview-art img { width: 328px; }
+  .preview-model .preview-label { align-self: end; }
+  .preview-model .preview-sub { align-self: start; }
+  .preview:not(.preview-model) .preview-art { height: 45vw; }
+  .plan-tab .wide { display: none; }
+  .plan-tab .narrow { display: inline; }
+}
+@media (max-width: 880px) {
+  #grundrisse { padding: 46px 20px; }
+  #grundrisse .sec-title { font-size: 6.7vw; }
+  #grundrisse .sec-head { margin-bottom: 20px; }
+  .model-link { margin: 9px 0 0; font-size: 13px; }
+  .explorer { scroll-margin-top: 106px; }
+  .plan-tab { font-size: 13px; padding: 15px 3px; }
+  .pin { font-size: 13px; }
+  .preview { padding: 22px 0; }
+  .preview-model { padding: 0; }
+  .preview-label { font-size: 13px; }
+  .preview-sub { font-size: 11px; }
+}
+@media (max-width: 680px) {
+  .overview { grid-template-columns: repeat(2, 1fr); }
+  .preview { padding: 18px 0; border-top: 1px solid #e8e8df; }
+  .preview:nth-child(odd) { border-left: 0; }
+  .preview-model .preview-art, .preview:not(.preview-model) .preview-art {
+    height: 81vw;
+    max-height: 400px;
+    min-height: 0;
+    align-items: center;
+  }
+  .preview-art img { width: 77%; width: min(81%, 31vw, 150px); }
+  .preview-model { display: flex; grid-column: auto; }
+  .preview-model .preview-art { justify-content: center; }
+  .preview-model .preview-art img { width: 133%; }
+  .preview-model .preview-label, .preview-model .preview-sub { align-self: center; }
+  .preview-model .preview-label, .preview-label { font-size: 15px; }
+  .preview-label svg { display: block; }
+  .plan-tabs { display: grid; grid-template-columns: repeat(10, 1fr); }
+  .plan-tab { grid-column: span 2; padding: 13px 0; }
+  #tab-alle, #tab-modell { grid-column: span 5; border-bottom: 1px solid #dfe1d7; }
+  #tab-modell { grid-column: 6 / 11; grid-row: 1; }
+  .drawing, #pane-eg .drawing { width: min(53%, 30vh); }
+  .pin { font-size: 12px; letter-spacing: -.025em; }
+  .pin-l { padding-right: var(--end); }
+  .pin-r { padding-left: var(--end); }
+  .pin .l { padding: 4px; }
+  #pane-modell iframe { height: 66vh; min-height: 440px; }
+}
+@media (max-width: 430px) {
+  .drawing, #pane-eg .drawing { width: 48%; }
+  .pin { font-size: 11px; }
+  .preview-label { font-size: 14px; }
+}
+@media (max-width: 366px) {
+  .pin { font-size: 10px; }
+  .preview-label svg { display: none; }
+  .preview-label { font-size: 13px; }
 }
 
 /* ---------- architecture / Bad Ramwald ---------- */

@@ -1,9 +1,12 @@
 # Kapellenhaus
 
-Static one-page site for the Kapellenhaus (Bad Ramwald, Onach/Onies, St. Lorenzen — 1314 m).
+Static site for the Kapellenhaus (Bad Ramwald, Onach/Onies, St. Lorenzen — 1314 m).
 
 - Plain HTML/CSS + a small ES5 script ([index.html](index.html), [assets/css/style.css](assets/css/style.css), [assets/js/main.js](assets/js/main.js)) — no framework, no build step.
-- All images and fonts are local files under [assets/](assets/).
-- German is the default language; the DE/EN switch in the header toggles the English spans.
+- The [plans](assets/plans/) are standalone SVGs. Their room labels in the main page use percentages of each drawing. The terrace is at the top. The basement is schematic, drawn from the owner’s description.
+- The [3D viewer](3d/) runs independently or inside the floor-plan section, and accepts `?lang=en` or `?lang=it`. The two compressed GLBs, lighting and local Three.js module load only on opening the viewer. Ten local WebP views provide a fallback. See [credits](3d/credits.txt).
+- German is the default language; the DE/EN/IT switch in the header updates the page and viewer. Use `?lang=it` or `?lang=en` to share a translated page.
+
+Preview via a local HTTP server so that ES modules and model requests load, e.g. `python3 -m http.server 8000`.
 
 Deployed via GitHub Pages from the `main` branch root.

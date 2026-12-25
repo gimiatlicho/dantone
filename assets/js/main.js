@@ -11,17 +11,37 @@
   }
 
   /* ---------- language toggle (DE default) ---------- */
+  var explorer = doc.getElementById('explorer');
+  var viewer = doc.getElementById('pane-modell');
+  var tabs = all('.plan-tab');
+  var modelLink = doc.querySelector('.model-link');
+
+  function updateViewerLanguage(lang) {
+    var url = lang === 'de' ? '3d/' : '3d/?lang=' + lang;
+    modelLink.setAttribute('href', url);
+    doc.querySelector('.preview-model').setAttribute('href', url);
+    doc.querySelector('.plan-tabs').setAttribute('aria-label', ({ de: 'Ansicht', en: 'View', it: 'Vista' })[lang]);
+    var frame = viewer.querySelector('iframe');
+    if (frame && frame.getAttribute('src') !== url) {
+      frame.setAttribute('src', url);
+    }
+  }
+
   var langBtns = all('.lang-btn');
 
   function setLang(lang) {
     var root = doc.documentElement;
-    var cls = root.className.replace(/(^|\s)lang-en(\s|$)/g, ' ').replace(/^\s+|\s+$/g, '');
-    root.className = lang === 'en' ? (cls ? cls + ' lang-en' : 'lang-en') : cls;
     root.setAttribute('lang', lang);
+    doc.title = 'Kapellenhaus — 1314 m · ' + ({ de: 'Südtirol', en: 'South Tyrol', it: 'Alto Adige' })[lang];
+    all('[data-alt-it]').forEach(function (el) { el.alt = el.getAttribute('data-alt-' + lang); });
+    all('[data-aria-it]').forEach(function (el) {
+      el.setAttribute('aria-label', el.getAttribute('data-aria-' + lang));
+    });
     for (var i = 0; i < langBtns.length; i++) {
       var b = langBtns[i];
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     }
+    updateViewerLanguage(lang);
     try { window.localStorage.setItem('kapellenhaus-lang', lang); } catch (e) { /* private mode */ }
   }
 
@@ -29,16 +49,21 @@
     (function (btn) {
       btn.addEventListener('click', function () {
         setLang(btn.getAttribute('data-lang'));
+        if (window.history.replaceState && /[?&]lang=/.test(location.search)) {
+          var search = location.search.replace(/([?&])lang=[^&]*/, '$1lang=' + doc.documentElement.lang);
+          window.history.replaceState(null, '', location.pathname + search + location.hash);
+        }
       });
     })(langBtns[li]);
   }
 
   var savedLang = null;
   try { savedLang = window.localStorage.getItem('kapellenhaus-lang'); } catch (e) { /* private mode */ }
-  if (savedLang === 'en') setLang('en');
+  var requestedLang = /[?&]lang=(de|en|it)(&|$)/.exec(location.search);
+  if (requestedLang) setLang(requestedLang[1]);
+  else if (savedLang === 'en' || savedLang === 'it') setLang(savedLang);
 
-  /* ---------- floor-plan tabs ---------- */
-  var tabs = all('.plan-tab');
+  /* ---------- floor plans and exterior viewer ---------- */
 
   function activateTab(tab, moveFocus) {
     for (var i = 0; i < tabs.length; i++) {
@@ -51,6 +76,16 @@
         if (selected) pane.removeAttribute('hidden');
         else pane.setAttribute('hidden', 'hidden');
       }
+    }
+    // Load the scene on demand. Removing the frame stops rendering when a plan is selected.
+    var frame = viewer.querySelector('iframe');
+    if (!viewer.hidden && !frame) {
+      frame = doc.createElement('iframe');
+      frame.title = 'Kapellenhaus in 3D';
+      frame.src = modelLink.getAttribute('href');
+      viewer.appendChild(frame);
+    } else if (viewer.hidden && frame) {
+      viewer.removeChild(frame);
     }
     if (moveFocus) tab.focus();
   }
@@ -77,6 +112,18 @@
       });
     })(tabs[ti], ti);
   }
+
+  all('.preview', explorer).forEach(function (preview) {
+    preview.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      var tab = doc.getElementById('tab-' + preview.getAttribute('data-view'));
+      if (!tab) return;
+      e.preventDefault();
+      activateTab(tab, true);
+      explorer.scrollIntoView({ block: 'start' });
+    });
+  });
+  doc.querySelector('.plan-tabs').removeAttribute('hidden');
 
   /* ---------- photo strip arrows ---------- */
   var strip = doc.getElementById('strip');

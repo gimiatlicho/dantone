@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Kapellenhaus · Haus 1 in 3D</title>
+  <link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="alternate icon" href="../assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="license" href="credits.txt">
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <img id="poster" src="fallback0.webp" width="1280" height="850" alt="Haus 1 am Hang mit auskragender Terrasse">
+    <canvas id="view" tabindex="0" aria-label="Haus 1 in 3D. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus zoomen, mit Doppelklick zurücksetzen."></canvas>
+    <svg id="height" width="100%" height="100%" role="img" aria-label="Die Terrasse liegt 1,20 Meter über dem Rasen.">
+      <defs><path id="rule" fill="none" stroke-linecap="round" stroke-linejoin="round"/></defs>
+      <use href="#rule" stroke="#fffef9" stroke-opacity=".92" stroke-width="3.9"/>
+      <use href="#rule" stroke="#213f33" stroke-width="1.4"/>
+      <g id="value">
+        <rect x="-28.5" y="-11.5" width="57" height="23" rx="6" fill="#263f35" stroke="#fdfcf9"/>
+        <text text-anchor="middle" fill="#fffefa" font-size="12" font-weight="550" y="4">1,20 m</text>
+      </g>
+    </svg>
+  </main>
+
+  <div class="top">
+    <header>
+      <a href="../#grundrisse" aria-label="Zurück zu den Grundrissen" title="Zurück zu den Grundrissen">
+        <svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <svg class="brand" viewBox="0 0 36 51" aria-hidden="true">
+          <path d="M2 49V14L18 2l16 12v35Z"/>
+          <path d="M6 45V16L18 7l12 9v29Z" stroke-width="1.1"/>
+          <path d="M13 11v17h10V11M6 38h24M13 22h10" stroke-width="1.1"/>
+          <path d="M16.5 22v6m3-6v6M10 38v7m4-7v7m4-7v7m4-7v7m4-7v7" stroke-width=".8"/>
+        </svg>
+        <div><h1>Haus 1</h1><div class="sub">Bad Ramwald · Südtirol</div></div>
+      </a>
+    </header>
+    <a class="popout pill icon" href="./" target="_blank" rel="noopener" aria-label="3D-Modell im neuen Tab öffnen" title="3D-Modell im neuen Tab öffnen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+    </a>
+    <div class="tools">
+      <button id="site" class="pill" aria-pressed="true" title="Modelliertes Gelände ein- oder ausblenden">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 18 7-12 5 8 3-5 5 9H2Z"/><path d="m6.3 10.6 2.4 1.2 2.7-1.9"/></svg>
+        <span>Gelände</span><i></i>
+      </button>
+      <button id="home" class="icon pill" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9a8 8 0 1 1 1.2 8.3M4 4.5V10h5.5"/></svg>
+      </button>
+      <div id="zoom" class="pill">
+        <button id="plus" title="Vergrößern" aria-label="Vergrößern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        <hr>
+        <button id="minus" title="Verkleinern" aria-label="Verkleinern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div id="loading" class="pill" role="status">3D-Modell wird geladen</div>
+    <div class="bar pill">
+      <nav aria-label="Außenansichten">
+        <a href="fallback0.webp" data-en="Hillside" data-it="Pendio">Hang</a>
+        <a href="fallback1.webp" data-en="Terrace" data-it="Terrazza">Terrasse</a>
+        <a href="fallback2.webp" data-en="Table" data-it="Tavolo">Tisch</a>
+        <a href="fallback3.webp" data-en="Shed" data-it="Capanno">Schuppen</a>
+        <a href="fallback4.webp" data-en="Entry" data-it="Ingresso">Eingang</a>
+        <a href="fallback5.webp" data-en="Garden" data-it="Giardino">Garten</a>
+        <a href="fallback6.webp" data-en="Rear" data-it="Retro">Rückseite</a>
+        <a href="fallback7.webp" data-en="Cellar" data-it="Cantina">Keller</a>
+        <a href="fallback8.webp" data-en="Chimney" data-it="Camino">Kamin</a>
+        <a href="fallback9.webp" data-en="Roof" data-it="Tetto">Dach</a>
+      </nav>
+      <span class="line"></span>
+      <button id="spin" class="icon" aria-label="Automatisch drehen" aria-pressed="false" title="Automatisch drehen">
+        <svg class="start" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 18c-4-.7-7-2.6-7-5 0-3.1 4.6-5.3 10.2-5.3S22.2 10 22.2 13c0 2.3-2.9 4.3-7.5 5.1"/><path d="m16.7 14.8-3.2 3.4 3.7 2.6M11.9 3v9"/></svg>
+        <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="3"/></svg>
+      </button>
+    </div>
+    <div id="note">Außenansichten von Haus 1</div>
+    <span id="status" role="status" class="sr-only"></span>
+  </footer>
+</body>
+</html>
