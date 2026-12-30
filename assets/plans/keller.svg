@@ -1,42 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -40 800 1554" stroke-linejoin="round" stroke-linecap="round">
   <title>Kapellenhaus · Keller / Basement / Cantina</title>
-
   <defs>
-    <pattern id="tile" width="54" height="54" patternUnits="userSpaceOnUse">
-      <rect width="54" height="54" fill="#dadbd4"/>
-      <path d="M0 54V0h54" stroke="#b1b8ae" stroke-width="2.5" fill="none"/>
+    <pattern id="tile" width="54" height="54" patternUnits="userSpaceOnUse" x="18.5" y="12">
+      <rect width="54" height="54" fill="#dcdfd8"/>
+      <path d="M0 54V0h54" stroke="#b3bab0" stroke-width="2.4" fill="none"/>
+    </pattern>
+    <pattern id="stone" width="84" height="50" patternUnits="userSpaceOnUse">
+      <rect width="84" height="50" fill="#b9b8aa"/>
+      <g stroke="#82877c" stroke-width="1.5">
+        <path d="M-1 0H19L21 12L9 19L-1 13M83 0H84V14L70 20L63 9L68 0" fill="#c6c5b8"/>
+        <path d="M22 0H56L60 13L52 22L30 19Z" fill="#dcdbcd"/>
+        <path d="M9 22L22 15L33 27L23 45L4 42Z" fill="#d2cbbb"/>
+        <path d="M38 27L56 25L62 40L46 50H33Z" fill="#e2ded1"/>
+        <path d="M66 23L80 21L85 42L72 50L60 39Z" fill="#cbc6ba"/>
+      </g>
     </pattern>
     <linearGradient id="depth" x2="0" y2="1">
-      <stop stop-color="#635b47" stop-opacity=".19"/>
+      <stop stop-color="#635b47" stop-opacity=".18"/>
       <stop offset="1" stop-color="#635b47" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <g id="below-terrace">
-    <path d="M0 292V0H523V300" fill="none" stroke="#9d9f91" stroke-width="3" stroke-dasharray="11 10"/>
-    <path d="M-100 178H322V306H202V314H-100Z" fill="#c6d1bc" stroke="none" stroke-width="3"/>
-    <path d="M-95 181H320V309M-95 304H200" fill="none" stroke="#293b35" stroke-width="9"/>
-    <path d="M-60 241H260M228 222L260 241L228 260" fill="none" stroke="#293b35" stroke-width="8"/>
+
+  <g id="terrace-above">
+    <path d="M0 210V0H523V102" fill="none" stroke="#9d9f91" stroke-width="3" stroke-dasharray="11 10"/>
   </g>
+  <g id="access">
+    <path d="M-107 245Q-69 201 29 201H450V309H32Q-9 312-37 347Z" fill="#d2dcc9" stroke="#83927f" stroke-width="2"/>
+    <path d="M-86 225L-19 329M-49 210L-1 316M-8 203L17 310M38 202V306M91 202V306M144 202V306M197 202V306M250 202V306M303 202V306M356 202V306M409 202V306"
+          fill="none" stroke="#aab9a3" stroke-width="2"/>
+    <path d="M-53 103H550V307H449V204H-53Z" fill="url(#stone)" stroke="#4d5f55" stroke-width="5"/>
+    <path d="M47 103V204M147 103V204M247 103V204M347 103V204M449 103V204H550" stroke="#657466" stroke-width="2.5" fill="none"/>
+    <path d="M-70 292Q-43 255 33 255H152M131 242L152 255L131 268" stroke="#324b40" stroke-width="6" fill="none"/>
+  </g>
+
   <g id="cellar">
-    <rect x="0" y="299" width="523" height="1175" fill="#293b35"/>
-    <rect x="61" y="342" width="401" height="1089" fill="url(#tile)"/>
-    <rect x="61" y="342" width="401" height="40" fill="url(#depth)"/>
-    <rect x="61" y="1030" width="401" height="36" fill="url(#depth)"/>
-    <rect x="61" y="1013" width="401" height="18" fill="#293b35"/>
-    <rect x="209" y="296" width="105" height="47" fill="url(#tile)"/>
-    <g transform="translate(314 342) rotate(0)" transform-origin="0 0">
-      <g transform="scale(-1 1)">
-        <path d="M105 0A105 105 0 0 1 0 105" fill="none" stroke="#776d5f" stroke-width="2" stroke-dasharray="6 5"/>
-        <rect x="-2" y="0" width="4" height="105" fill="#fffcf5" stroke="#293b35" stroke-width="2"/>
-      </g>
+    <rect x="7" y="307" width="509" height="1166" fill="#293b35"/>
+    <rect x="42" y="340" width="439" height="1100" fill="url(#tile)"/>
+    <path d="M41 991H214V1023H41ZM309 991H482V1023H309Z" fill="#293b35"/>
+    <rect x="42" y="340" width="439" height="41" fill="url(#depth)"/>
+    <rect x="42" y="1023" width="439" height="41" fill="url(#depth)"/>
+    <g id="entrance-door">
+      <rect x="214" y="306" width="95" height="37" fill="url(#tile)"/>
+      <path d="M214 306A95 95 0 0 1 309 211" fill="none" stroke="#776d5f" stroke-width="2.3" stroke-dasharray="6 5"/>
+      <rect x="306" y="211" width="6" height="96" fill="#fffcf5" stroke="#293b35" stroke-width="2.4"/>
     </g>
-    <rect x="214" y="1010" width="95" height="24" fill="url(#tile)"/>
-    <g transform="translate(309 1031) rotate(0)" transform-origin="0 0">
-      <g transform="scale(-1 1)">
-        <path d="M95 0A95 95 0 0 1 0 95" fill="none" stroke="#776d5f" stroke-width="2" stroke-dasharray="6 5"/>
-        <rect x="-2" y="0" width="4" height="95" fill="#fffcf5" stroke="#293b35" stroke-width="2"/>
-      </g>
+    <path id="inner-door" d="M214 1004H309V1010H214Z" fill="#fffcf5" stroke="#516257" stroke-width="2.2"/>
+    <g text-anchor="middle" fill="#45584e" font-family="Helvetica,Arial,sans-serif" font-size="39">
+      <text x="261.5" y="679">≈ 29 m²</text>
+      <text x="261.5" y="1245">≈ 18 m²</text>
     </g>
-    <text x="261" y="1267" fill="#43534a" font-family="Helvetica,Arial,sans-serif" font-size="46" text-anchor="middle">4 × 4 m</text>
   </g>
 </svg>

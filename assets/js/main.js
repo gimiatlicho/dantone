@@ -65,7 +65,7 @@
 
   /* ---------- floor plans and exterior viewer ---------- */
 
-  function activateTab(tab, moveFocus) {
+  function activateTab(tab, moveFocus, fromLink) {
     for (var i = 0; i < tabs.length; i++) {
       var t = tabs[i];
       var selected = t === tab;
@@ -86,6 +86,15 @@
       viewer.appendChild(frame);
     } else if (viewer.hidden && frame) {
       viewer.removeChild(frame);
+    }
+    if (!fromLink && typeof window.URL === 'function' && window.URLSearchParams && window.history.replaceState) {
+      var url = new URL(location.href);
+      url.searchParams.set('lang', doc.documentElement.lang);
+      var plan = tab.getAttribute('data-plan');
+      if (plan) url.searchParams.set('plan', plan);
+      else url.searchParams.delete('plan');
+      url.hash = 'grundrisse';
+      window.history.replaceState(null, '', url.href);
     }
     if (moveFocus) tab.focus();
   }
@@ -124,6 +133,12 @@
     });
   });
   doc.querySelector('.plan-tabs').removeAttribute('hidden');
+  var requestedPlan = /[?&]plan=([a-z]+)(&|$)/.exec(location.search);
+  if (requestedPlan) {
+    tabs.forEach(function (tab) {
+      if (tab.getAttribute('data-plan') === requestedPlan[1]) activateTab(tab, false, true);
+    });
+  }
 
   /* ---------- photo strip arrows ---------- */
   var strip = doc.getElementById('strip');
